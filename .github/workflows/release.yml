@@ -23,7 +23,7 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           npm run build
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ui-dist
           path: ui/dist
@@ -86,7 +86,7 @@ jobs:
           tar -czf "release/photoself-${VERSION}-openwrt-${{ matrix.asset }}.tar.gz" \
             -C "$ROOT" .
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: asset-${{ matrix.asset }}
           path: release/*
